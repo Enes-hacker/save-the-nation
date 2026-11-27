@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en" data-theme="vice">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Create Card — Birthday Card Generator</title>
+  <meta name="description" content="Type a name, pick an environment and a design, and share a glowing birthday card with a unique link." />
+  <meta name="theme-color" content="#0b0018" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230b0018'/%3E%3Cpath d='M20 50h24V30H20z' fill='%23ff2bd6'/%3E%3Cpath d='M32 14c4 5 4 9 0 11-4-2-4-6 0-11z' fill='%23ffe14d'/%3E%3Crect x='30' y='24' width='4' height='7' fill='%2322e4ff'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="preconnect" href="https://images.unsplash.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Limelight&family=Monoton&family=Orbitron:wght@500;700;900&family=Outfit:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,500;0,700;1,500&family=Rajdhani:wght@500;700&family=Share+Tech+Mono&family=Tilt+Neon&family=Yellowtail&display=swap" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <canvas id="bg-fx" aria-hidden="true"></canvas>
+  <div class="bg-veil" aria-hidden="true"></div>
+
+  <header class="topbar">
+    <a class="brand" href="./" aria-label="Birthday Card Generator home">
+      <span data-brand>BIRTHDAY</span><span class="brand__badge" data-brand-badge>VI</span>
+    </a>
+    <nav class="tabs" data-theme-nav aria-label="Choose environment"></nav>
+  </header>
+
+  <main class="page page--create">
+    <section class="hero">
+      <p class="eyebrow">Step 1 of 1 · it takes 10 seconds</p>
+      <h1 class="hero__title" data-text="Create Card">Create Card</h1>
+      <p class="hero__lead" data-tagline></p>
+    </section>
+
+    <div class="create-grid">
+      <form id="card-form" class="panel" novalidate autocomplete="off">
+        <div class="field">
+          <label for="name">Name <span class="req" aria-hidden="true">*</span></label>
+          <div class="input-wrap">
+            <input id="name" name="n" type="text" required maxlength="32" placeholder="e.g. Lucia" aria-describedby="name-help name-err" />
+            <span class="counter" id="name-count" aria-hidden="true">0/32</span>
+          </div>
+          <p class="help" id="name-help">This goes on the card: “Happy Birthday, <b data-echo>Friend</b>!”</p>
+          <p class="error" id="name-err" role="alert" hidden>Please enter a name for the birthday star.</p>
+        </div>
+
+        <details class="extras">
+          <summary>Add a personal touch <span class="muted">(optional)</span></summary>
+          <div class="extras__body">
+            <div class="row">
+              <div class="field">
+                <label for="from">From</label>
+                <input id="from" name="f" type="text" maxlength="32" placeholder="Your name" />
+              </div>
+              <div class="field field--age">
+                <label for="age">Turning</label>
+                <input id="age" name="a" type="number" inputmode="numeric" min="1" max="149" placeholder="30" />
+              </div>
+            </div>
+            <div class="field">
+              <label for="msg">Message</label>
+              <div class="input-wrap">
+                <textarea id="msg" name="m" rows="2" maxlength="140" placeholder="Another lap around the sun — make it legendary."></textarea>
+                <span class="counter" id="msg-count" aria-hidden="true">0/140</span>
+              </div>
+            </div>
+          </div>
+        </details>
+
+        <fieldset class="field designs-field">
+          <legend>Design</legend>
+          <div class="designs" id="designs" role="radiogroup" aria-label="Card design"></div>
+        </fieldset>
+
+        <div class="actions">
+          <button type="submit" class="btn btn--primary btn--lg">Generate card <span aria-hidden="true">→</span></button>
+          <button type="button" class="btn btn--ghost" id="surprise" title="Random environment and design">🎲 Surprise me</button>
+        </div>
+      </form>
+
+      <aside class="preview" aria-label="Live preview">
+        <div class="preview__head">
+          <span class="eyebrow">Live preview</span>
+          <span class="live-dot" aria-hidden="true"></span>
+        </div>
+        <div id="preview" class="card-host"></div>
+        <p class="preview__note">What you see is exactly what they get — animated on the web, crisp 1600×1000 when downloaded.</p>
+      </aside>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <span>Photos from <a href="https://unsplash.com/license" target="_blank" rel="noopener">Unsplash</a> (free license).</span>
+    <span>Theme looks are fan-made tributes; not affiliated with any studio.</span>
+  </footer>
+
+  <script type="module" src="js/create.js"></script>
+</body>
+</html>

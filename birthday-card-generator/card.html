@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en" data-theme="vice">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>A birthday card for you 🎂</title>
+  <meta name="description" content="Someone sent you a birthday card. Open it!" />
+  <meta property="og:title" content="You've got a birthday card 🎂" />
+  <meta property="og:description" content="Someone made you a glowing birthday card. Tap to open it." />
+  <meta property="og:image" content="https://images.unsplash.com/photo-1607977166054-ba266c446ba3?auto=format&fit=crop&w=1200&h=630&q=80" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="theme-color" content="#0b0018" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230b0018'/%3E%3Cpath d='M20 50h24V30H20z' fill='%23ff2bd6'/%3E%3Cpath d='M32 14c4 5 4 9 0 11-4-2-4-6 0-11z' fill='%23ffe14d'/%3E%3Crect x='30' y='24' width='4' height='7' fill='%2322e4ff'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="preconnect" href="https://images.unsplash.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Limelight&family=Monoton&family=Orbitron:wght@500;700;900&family=Outfit:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,500;0,700;1,500&family=Rajdhani:wght@500;700&family=Share+Tech+Mono&family=Tilt+Neon&family=Yellowtail&display=swap" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body class="is-view">
+  <canvas id="bg-fx" aria-hidden="true"></canvas>
+  <div class="bg-veil" aria-hidden="true"></div>
+
+  <header class="topbar">
+    <a class="brand" href="./" aria-label="Birthday Card Generator — make your own">
+      <span data-brand>BIRTHDAY</span><span class="brand__badge" data-brand-badge>VI</span>
+    </a>
+    <a class="btn btn--ghost btn--sm" href="./" id="make-own-top">✨ Make your own</a>
+  </header>
+
+  <!-- Theme-specific "open your card" intro -->
+  <div id="intro" class="intro" hidden></div>
+
+  <main class="page page--view" id="view">
+    <div class="created" id="created" hidden>
+      <p class="created__title"><span aria-hidden="true">🎉</span> Your card is ready! Send this link:</p>
+      <div class="linkbox">
+        <input id="share-url" type="text" readonly aria-label="Share link" />
+        <button class="btn btn--primary" id="copy-inline" type="button">Copy</button>
+      </div>
+    </div>
+
+    <div id="card" class="card-host card-host--big"></div>
+
+    <div class="toolbar" role="toolbar" aria-label="Card actions">
+      <button class="btn btn--primary" id="copy" type="button">🔗 Copy share link</button>
+      <button class="btn" id="native-share" type="button" hidden>📤 Share…</button>
+      <button class="btn" id="dl-png" type="button">⬇ PNG</button>
+      <button class="btn" id="dl-jpg" type="button">⬇ JPG</button>
+      <button class="btn" id="qr-btn" type="button">▦ QR code</button>
+      <button class="btn" id="tune" type="button" aria-pressed="false">♪ Play song</button>
+      <button class="btn" id="replay" type="button">↻ Replay</button>
+    </div>
+
+    <div class="socials" aria-label="Share on">
+      <a class="social" id="s-wa" target="_blank" rel="noopener">WhatsApp</a>
+      <a class="social" id="s-tg" target="_blank" rel="noopener">Telegram</a>
+      <a class="social" id="s-x" target="_blank" rel="noopener">X</a>
+      <a class="social" id="s-fb" target="_blank" rel="noopener">Facebook</a>
+      <a class="social" id="s-mail">Email</a>
+    </div>
+
+    <div class="view-links">
+      <a class="btn btn--ghost" id="edit" href="./">✎ Edit this card</a>
+      <a class="btn btn--ghost" href="./">✨ Make your own</a>
+    </div>
+  </main>
+
+  <main class="page page--empty" id="empty" hidden>
+    <h1 class="hero__title" data-text="Card not found">Card not found</h1>
+    <p class="hero__lead">This link is missing the birthday star's name. Ask the sender for the full link — or make a card yourself.</p>
+    <a class="btn btn--primary btn--lg" href="./">Create a card →</a>
+  </main>
+
+  <dialog id="qr-dialog" class="dialog" aria-labelledby="qr-title">
+    <form method="dialog">
+      <h2 id="qr-title">Scan to open the card</h2>
+      <div id="qr" class="qr"></div>
+      <p class="muted small">Point a phone camera at the code.</p>
+      <button class="btn btn--primary" value="close">Done</button>
+    </form>
+  </dialog>
+
+  <footer class="footer">
+    <span>Photos from <a href="https://unsplash.com/license" target="_blank" rel="noopener">Unsplash</a> (free license).</span>
+    <span>Theme looks are fan-made tributes; not affiliated with any studio.</span>
+  </footer>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js" defer></script>
+  <script type="module" src="js/view.js"></script>
+</body>
+</html>
